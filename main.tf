@@ -1,6 +1,6 @@
 locals {
   module_name    = "transformer-kinesis-ec2"
-  module_version = "0.5.4"
+  module_version = "0.5.5"
 
   app_name    = "transformer-kinesis"
   app_version = var.app_version
@@ -79,7 +79,7 @@ locals {
 
 module "telemetry" {
   source  = "snowplow-devops/telemetry/snowplow"
-  version = "0.6.4"
+  version = "0.6.5"
 
   count = var.telemetry_enabled ? 1 : 0
 
@@ -114,7 +114,7 @@ resource "aws_dynamodb_table" "kcl" {
 
 module "kcl_autoscaling" {
   source  = "snowplow-devops/dynamodb-autoscaling/aws"
-  version = "0.2.3"
+  version = "0.2.4"
 
   table_name = aws_dynamodb_table.kcl.id
 
@@ -310,7 +310,7 @@ resource "aws_security_group_rule" "egress_udp_123" {
 
 module "instance_type_metrics" {
   source  = "snowplow-devops/ec2-instance-type-metrics/aws"
-  version = "0.1.4"
+  version = "0.1.5"
 
   instance_type = var.instance_type
 }
@@ -407,7 +407,7 @@ locals {
 
 module "service" {
   source  = "snowplow-devops/service-ec2/aws"
-  version = "0.3.6"
+  version = "0.3.7"
 
   user_supplied_script = local.user_data
   name                 = var.name
